@@ -1,0 +1,85 @@
+{% extends "base.html" %}
+{% block title %}LabelGuard AI — Home{% endblock %}
+{% block content %}
+<section class="hero-section p-4 p-md-5 mb-4">
+    <div class="row align-items-center g-4">
+        <div class="col-lg-7">
+            <span class="badge bg-success-subtle text-dark-green border border-success-subtle px-3 py-2 rounded-pill mb-3">
+                <i class="bi bi-cpu me-1"></i>OCR + NLP + Evidence-Grounded Verification
+            </span>
+            <h1 class="display-6 fw-bold text-dark-green mb-3">
+                Detect Food Label Inconsistencies &amp; Personalize Allergen Alerts
+            </h1>
+            <p class="lead text-muted mb-4">
+                Upload any packaged food label to extract ingredients, cross-check declared and hidden allergen derivatives,
+                verify discrepancies against trusted FSSAI, USDA, and FDA rules, and receive tailored warnings for your allergy profile.
+            </p>
+            <div class="d-flex flex-wrap gap-3">
+                {% if current_user.is_authenticated %}
+                    <a href="{{ url_for('upload.upload_label') }}" class="btn btn-green btn-lg px-4">
+                        <i class="bi bi-camera me-2"></i>Scan a Food Label
+                    </a>
+                    <a href="{{ url_for('dashboard.dashboard') }}" class="btn btn-outline-green btn-lg px-4">
+                        Go to Dashboard
+                    </a>
+                {% else %}
+                    <a href="{{ url_for('auth.register') }}" class="btn btn-green btn-lg px-4">
+                        <i class="bi bi-person-plus me-2"></i>Get Started Free
+                    </a>
+                    <a href="{{ url_for('auth.login') }}" class="btn btn-outline-green btn-lg px-4">
+                        Sign In
+                    </a>
+                {% endif %}
+            </div>
+        </div>
+        <div class="col-lg-5">
+            <div class="card-modern p-4">
+                <h5 class="fw-bold text-dark-green mb-3"><i class="bi bi-diagram-3 me-2"></i>End-to-End AI Pipeline</h5>
+                <ul class="list-unstyled mb-0 d-grid gap-3">
+                    <li class="d-flex gap-3">
+                        <span class="stat-icon flex-shrink-0"><i class="bi bi-image"></i></span>
+                        <div>
+                            <strong>1. OpenCV &amp; EasyOCR Extraction</strong>
+                            <div class="small text-muted">Enhances low-light/curved packaging photos and scores OCR confidence.</div>
+                        </div>
+                    </li>
+                    <li class="d-flex gap-3">
+                        <span class="stat-icon flex-shrink-0"><i class="bi bi-search"></i></span>
+                        <div>
+                            <strong>2. NLP Ingredient &amp; Synonym Analysis</strong>
+                            <div class="small text-muted">Detects derivatives like Whey, Casein, Maida, Tahini, and INS 322.</div>
+                        </div>
+                    </li>
+                    <li class="d-flex gap-3">
+                        <span class="stat-icon flex-shrink-0"><i class="bi bi-journal-check"></i></span>
+                        <div>
+                            <strong>3. Evidence-Grounded Verification</strong>
+                            <div class="small text-muted">Links findings to FSSAI, USDA FoodData Central, and FDA FALCPA rules.</div>
+                        </div>
+                    </li>
+                    <li class="d-flex gap-3">
+                        <span class="stat-icon flex-shrink-0"><i class="bi bi-shield-exclamation"></i></span>
+                        <div>
+                            <strong>4. Personalized Alerts &amp; PDF Reports</strong>
+                            <div class="small text-muted">Matches your saved allergens and generates downloadable reports.</div>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="mb-4">
+    <div class="card-modern p-4">
+        <h5 class="fw-bold text-dark-green mb-3">Supported Priority Allergens</h5>
+        <div class="d-flex flex-wrap gap-2">
+            {% for allergen in supported_allergens %}
+                <span class="badge rounded-pill bg-success-subtle text-dark-green border border-success-subtle px-3 py-2 fs-6 fw-medium">
+                    <i class="bi bi-check2-circle me-1"></i>{{ allergen }}
+                </span>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endblock %}

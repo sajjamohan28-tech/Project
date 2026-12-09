@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+{% block title %}Analysis History — LabelGuard AI{% endblock %}
+{% block content %}
+<div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3 mb-4">
+    <div>
+        <h2 class="fw-bold text-dark-green mb-1"><i class="bi bi-clock-history me-2"></i>Analysis History</h2>
+        <p class="text-muted mb-0">Browse all analyzed food labels, inspect findings, or download PDF reports.</p>
+    </div>
+    <input type="text" id="historySearchInput" class="form-control" style="max-width: 280px;" placeholder="Filter history by product...">
+</div>
+
+<div class="card-modern p-4">
+    {% if products %}
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+                <thead class="table-light">
+                    <tr>
+                        <th>ID</th>
+                        <th>Product</th>
+                        <th>Ingredients</th>
+                        <th>Allergens</th>
+                        <th>Issues</th>
+                        <th>OCR Confidence</th>
+                        <th>Date</th>
+                        <th class="text-end">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for p in products %}
+                    <tr class="history-row">
+                        <td class="text-muted">#{{ p.id }}</td>
+                        <td class="fw-semibold text-dark-green">{{ p.product_name or "Scanned Product" }}</td>
+                        <td>{{ p.ingredients|length }}</td>
+                        <td>{{ p.allergen_results|length }}</td>
+                        <td>
+                            {% if p.inconsistencies|length > 0 %}
+                                <span class="badge bg-warning text-dark">{{ p.inconsistencies|length }}</span>
+                            {% else %}
+                                <span class="badge bg-success-subtle text-dark-green">0</span>
+                            {% endif %}
+                        </td>
+                        <td>{{ (p.ocr_confidence * 100)|round|int }}%</td>
+                        <td class="small text-muted">{{ p.analysis_date.strftime("%Y-%m-%d %H:%M") }}</td>
+                        <td class="text-end text-nowrap">
+                            <a href="{{ url_for('analysis.view_results', product_id=p.id) }}" class="btn btn-sm btn-outline-green">Results</a>
+                            <a href="{{ url_for('reports.download_report', product_id=p.id) }}" class="btn btn-sm btn-green"><i class="bi bi-file-pdf"></i> PDF</a>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    {% else %}
+        <div class="text-center py-5 text-muted">
+            <i class="bi bi-inbox fs-1 d-block mb-2"></i>
+            No food products analyzed yet. <a href="{{ url_for('upload.upload_label') }}" class="text-dark-green fw-semibold">Scan a food label</a> to get started.
+        </div>
+    {% endif %}
+</div>
+{% endblock %}

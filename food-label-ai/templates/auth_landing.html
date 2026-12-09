@@ -1,0 +1,100 @@
+{% extends "base.html" %}
+{% block title %}LabelGuard AI — Food Label Verification &amp; Allergen Guard{% endblock %}
+{% block content %}
+<section class="landing-hero p-4 p-md-5 mb-4">
+    <div class="row align-items-center g-4">
+        <div class="col-lg-7">
+            <span class="badge bg-success-subtle text-dark-green border border-success-subtle px-3 py-2 rounded-pill mb-3">
+                <i class="bi bi-shield-check me-1"></i>Evidence-Grounded AI Food Safety Platform
+            </span>
+            <h1 class="display-5 fw-bold text-dark-green mb-3" style="letter-spacing: -0.02em;">
+                Smart Food Label Verification &amp; Personalized Allergen Alerts
+            </h1>
+            <p class="lead text-muted mb-4">
+                Analyze packaged food labels using OCR and NLP, uncover hidden allergen derivatives or label inconsistencies
+                backed by FSSAI, USDA, and FDA rules, and protect your dietary profile.
+            </p>
+            <div class="d-flex flex-wrap gap-3">
+                <a href="{{ url_for('auth.login') }}" class="btn btn-green btn-lg px-4 py-2 shadow-sm">
+                    <i class="bi bi-box-arrow-in-right me-2"></i>Login to Account
+                </a>
+                <a href="{{ url_for('auth.register') }}" class="btn btn-outline-green btn-lg px-4 py-2 bg-white">
+                    <i class="bi bi-person-plus me-2"></i>Register New Account
+                </a>
+            </div>
+        </div>
+        <div class="col-lg-5">
+            <div class="d-grid gap-3">
+                <a href="{{ url_for('auth.login') }}" class="text-decoration-none">
+                    <div class="action-portal-card p-4 d-flex align-items-center justify-content-between gap-3">
+                        <div class="d-flex align-items-center gap-3">
+                            <span class="stat-icon flex-shrink-0"><i class="bi bi-box-arrow-in-right"></i></span>
+                            <div>
+                                <h5 class="fw-bold text-dark-green mb-1">Existing Member Login</h5>
+                                <div class="small text-muted">Access your allergy profile, scan labels &amp; download PDF reports</div>
+                            </div>
+                        </div>
+                        <i class="bi bi-arrow-right-circle-fill fs-4 text-dark-green"></i>
+                    </div>
+                </a>
+                <a href="{{ url_for('auth.register') }}" class="text-decoration-none">
+                    <div class="action-portal-card p-4 d-flex align-items-center justify-content-between gap-3">
+                        <div class="d-flex align-items-center gap-3">
+                            <span class="stat-icon flex-shrink-0"><i class="bi bi-person-plus-fill"></i></span>
+                            <div>
+                                <h5 class="fw-bold text-dark-green mb-1">New User Registration</h5>
+                                <div class="small text-muted">Create your free profile and select from 10 priority allergens</div>
+                            </div>
+                        </div>
+                        <i class="bi bi-arrow-right-circle-fill fs-4 text-dark-green"></i>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="row g-3 mb-4">
+    <div class="col-md-4">
+        <div class="card-modern p-4 h-100">
+            <span class="stat-icon mb-3"><i class="bi bi-camera"></i></span>
+            <h5 class="fw-bold text-dark-green">OCR &amp; NLP Extraction</h5>
+            <p class="small text-muted mb-0">
+                OpenCV image enhancement and EasyOCR extract ingredients, allergen declarations, and precautionary statements with confidence scoring.
+            </p>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card-modern p-4 h-100">
+            <span class="stat-icon mb-3"><i class="bi bi-journal-check"></i></span>
+            <h5 class="fw-bold text-dark-green">Evidence-Grounded Checks</h5>
+            <p class="small text-muted mb-0">
+                Detects missing declarations and hidden derivatives (Whey, Casein, Maida, Tahini, INS 322) verified against FSSAI, USDA, and FDA sources.
+            </p>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card-modern p-4 h-100">
+            <span class="stat-icon mb-3"><i class="bi bi-file-earmark-pdf"></i></span>
+            <h5 class="fw-bold text-dark-green">Personalized Alerts &amp; PDFs</h5>
+            <p class="small text-muted mb-0">
+                Matches label findings against your saved allergy profile and generates downloadable PDF verification reports.
+            </p>
+        </div>
+    </div>
+</section>
+
+<section class="card-modern p-4">
+    <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-2 mb-3">
+        <h6 class="fw-bold text-dark-green mb-0"><i class="bi bi-shield-exclamation me-2"></i>Monitored Priority Allergens</h6>
+        <span class="small text-muted">Customizable per user profile</span>
+    </div>
+    <div class="d-flex flex-wrap gap-2">
+        {% for allergen in supported_allergens %}
+            <span class="badge rounded-pill bg-success-subtle text-dark-green border border-success-subtle px-3 py-2 fw-medium">
+                {{ allergen }}
+            </span>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}

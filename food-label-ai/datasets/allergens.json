@@ -1,0 +1,206 @@
+{
+  "allergens": {
+    "Milk": {
+      "category": "Dairy & Milk Derivatives",
+      "direct_terms": [
+        "milk", "cow milk", "cow's milk", "whole milk", "skim milk", "skimmed milk",
+        "milk solids", "milk powder", "skimmed milk powder", "dried milk", "evaporated milk",
+        "condensed milk", "buttermilk", "goat milk", "sheep milk", "buffalo milk"
+      ],
+      "derivatives": [
+        "whey", "whey protein", "whey powder", "casein", "caseinate", "sodium caseinate",
+        "calcium caseinate", "lactose", "lactalbumin", "lactoglobulin", "butter", "butterfat",
+        "ghee", "clarified butter", "cream", "heavy cream", "sour cream", "milk fat",
+        "anhydrous milk fat", "cheese", "cheddar", "mozzarella", "parmesan", "paneer",
+        "khoya", "mawa", "curd", "yogurt", "yoghurt", "custard", "malted milk", "recoldent"
+      ],
+      "exemptions_and_notes": [
+        "Milk-derived ingredients such as whey, casein, butter, and ghee require milk allergen declaration under FSSAI (2020) and US FDA FALCPA.",
+        "Lactic acid and sodium lactate are generally fermented from carbohydrates and are not necessarily milk-derived; verify source if ambiguous.",
+        "Vegan/plant-based 'milk' (e.g., almond milk, oat milk, soy milk, coconut milk) does not contain dairy milk."
+      ],
+      "false_positive_phrases": [
+        "coconut milk", "almond milk", "soy milk", "soya milk", "oat milk", "rice milk",
+        "cashew milk", "milk of magnesia", "dairy-free", "non-dairy creamer"
+      ]
+    },
+    "Peanuts": {
+      "category": "Legumes & Peanuts",
+      "direct_terms": [
+        "peanut", "peanuts", "groundnut", "groundnuts", "peanut butter", "peanut flour",
+        "peanut oil", "roasted peanuts", "crushed peanuts", "peanut meal"
+      ],
+      "derivatives": [
+        "arachis hypogaea", "arachis oil", "monkey nuts", "earth nuts", "goober peas",
+        "beer nuts", "mandelonas", "nut meat", "peanut protein", "hydrolyzed peanut protein"
+      ],
+      "exemptions_and_notes": [
+        "Highly refined peanut oil is exempt from major allergen labeling under US FDA FALCPA, whereas cold-pressed/extruded/expelled peanut oil is not exempt.",
+        "Under FSSAI Labelling and Display Regulations (2020), groundnut/peanut and its products must be declared."
+      ],
+      "false_positive_phrases": [
+        "peanut-free", "nut-free"
+      ]
+    },
+    "Tree nuts": {
+      "category": "Tree Nuts",
+      "direct_terms": [
+        "tree nut", "tree nuts", "almond", "almonds", "cashew", "cashews", "walnut", "walnuts",
+        "pecan", "pecans", "pistachio", "pistachios", "hazelnut", "hazelnuts", "filbert",
+        "brazil nut", "brazil nuts", "macadamia", "macadamia nut", "pine nut", "pine nuts",
+        "chestnut", "chestnuts"
+      ],
+      "derivatives": [
+        "marzipan", "almond paste", "almond butter", "almond flour", "almond meal",
+        "almond milk", "cashew butter", "cashew milk", "praline", "gianduja", "nougat",
+        "nutella", "pesto", "frangipane", "walnut oil", "almond extract", "macadamia oil",
+        "shea nut", "coconut"
+      ],
+      "exemptions_and_notes": [
+        "Jurisdiction note: Coconut is classified as a tree nut by US FDA for FALCPA purposes (historically), whereas FSSAI and EU Regulation 1169/2011 list specific tree nuts (almond, hazelnut, walnut, cashew, pecan, Brazil nut, pistachio, macadamia).",
+        "Nutmeg, water chestnut, and shea nut classification varies by jurisdiction; nutmeg is a seed/spice, not a botanical tree nut."
+      ],
+      "false_positive_phrases": [
+        "nutmeg", "water chestnut", "butternut squash", "tree nut-free"
+      ]
+    },
+    "Soy": {
+      "category": "Legumes & Soy",
+      "direct_terms": [
+        "soy", "soya", "soybean", "soybeans", "soya bean", "soy protein", "soy flour",
+        "soy milk", "soya milk", "soy sauce", "tofu", "edamame", "tempeh", "miso"
+      ],
+      "derivatives": [
+        "soy lecithin", "soya lecithin", "lecithin (soy)", "e322", "ins 322",
+        "textured vegetable protein", "tvp", "hydrolyzed soy protein", "soy protein isolate",
+        "soy protein concentrate", "tamari", "shoyu", "natto", "okara", "soybean oil",
+        "soya oil", "vegetable oil (soy)"
+      ],
+      "exemptions_and_notes": [
+        "Highly refined soybean oil is generally exempt from allergen declaration under US FDA FALCPA and EU regulations because refining removes allergenic proteins.",
+        "Soy lecithin (INS 322 / E322) often triggers soy declaration requirements unless exempted; generic 'lecithin (322)' without source is an ambiguity flag."
+      ],
+      "false_positive_phrases": [
+        "soy-free", "sunflower lecithin"
+      ]
+    },
+    "Wheat": {
+      "category": "Grains & Cereals",
+      "direct_terms": [
+        "wheat", "whole wheat", "wheat flour", "refined wheat flour", "maida", "atta",
+        "wholemeal wheat", "durum wheat", "wheat starch", "wheat bran", "wheat germ",
+        "cracked wheat", "bulgur"
+      ],
+      "derivatives": [
+        "semolina", "sooji", "suji", "rava", "couscous", "farina", "spelt", "kamut",
+        "einkorn", "emmer", "triticale", "seitan", "vital wheat gluten", "wheat gluten",
+        "bread crumbs", "breadcrumbs", "cracker meal", "graham flour", "pasta", "macaroni"
+      ],
+      "exemptions_and_notes": [
+        "Wheat-based glucose syrups, dextrose, and maltodextrin are exempt in EU/Codex/some jurisdictions due to negligible residual protein, though US/India may differ depending on processing.",
+        "In Indian food labels (FSSAI), 'Refined Wheat Flour (Maida)' or 'Atta' indicates wheat presence."
+      ],
+      "false_positive_phrases": [
+        "buckwheat", "wheat-free"
+      ]
+    },
+    "Gluten": {
+      "category": "Grains & Cereals",
+      "direct_terms": [
+        "gluten", "wheat gluten", "vital wheat gluten", "gluten flour"
+      ],
+      "derivatives": [
+        "wheat", "maida", "atta", "semolina", "sooji", "rava", "barley", "malt",
+        "barley malt", "malt extract", "malt syrup", "malt vinegar", "rye", "triticale",
+        "spelt", "kamut", "durum", "brewer's yeast", "couscous", "bulgur", "seitan",
+        "oats (non-certified)"
+      ],
+      "exemptions_and_notes": [
+        "Cereals containing gluten (wheat, rye, barley, oats/crossbred varieties) must be declared under FSSAI 2020 and Codex CXS 1-1985.",
+        "Pure oats are naturally gluten-free but frequently contaminated with wheat/barley unless labeled 'certified gluten-free'.",
+        "Buckwheat, quinoa, rice, corn/maize, and millet are naturally gluten-free."
+      ],
+      "false_positive_phrases": [
+        "gluten-free", "gluten free", "buckwheat", "corn gluten"
+      ]
+    },
+    "Eggs": {
+      "category": "Eggs & Egg Products",
+      "direct_terms": [
+        "egg", "eggs", "whole egg", "egg white", "egg yolk", "egg powder", "dried egg",
+        "liquid egg", "pasteurized egg"
+      ],
+      "derivatives": [
+        "albumin", "albumen", "ovalbumin", "ovomucoid", "ovovitellin", "lysozyme",
+        "e1105", "ins 1105", "globulin", "livetin", "mayonnaise", "meringue", "marshmallow",
+        "eggnog", "egg lecithin", "surimi"
+      ],
+      "exemptions_and_notes": [
+        "Egg and egg products must be declared under FSSAI 2020, US FDA FALCPA, and Codex.",
+        "Lysozyme (E1105 / INS 1105) is typically derived from egg white and requires egg allergen declaration."
+      ],
+      "false_positive_phrases": [
+        "eggplant", "egg-free", "vegan mayonnaise"
+      ]
+    },
+    "Fish": {
+      "category": "Seafood",
+      "direct_terms": [
+        "fish", "salmon", "tuna", "cod", "anchovy", "anchovies", "sardine", "sardines",
+        "mackerel", "trout", "haddock", "halibut", "tilapia", "pollock", "bass",
+        "catfish", "herring", "snapper", "fish sauce", "fish oil"
+      ],
+      "derivatives": [
+        "worcestershire sauce", "caesar dressing", "surimi", "imitation crab", "isinglass",
+        "fish gelatin", "marine collagen", "bonito", "dashi", "roe", "caviar",
+        "omega-3 (fish)"
+      ],
+      "exemptions_and_notes": [
+        "Fish and fish products must be declared; under US FDA FALCPA the specific fish species should be named.",
+        "Worcestershire sauce traditionally contains anchovies (fish) unless explicitly vegan."
+      ],
+      "false_positive_phrases": [
+        "fish-free", "goldfish crackers"
+      ]
+    },
+    "Shellfish": {
+      "category": "Seafood",
+      "direct_terms": [
+        "shellfish", "crustacean", "crustaceans", "shrimp", "prawn", "prawns", "crab",
+        "lobster", "crayfish", "crawfish", "krill", "mollusc", "mollusk", "clam",
+        "clams", "mussel", "mussels", "oyster", "oysters", "scallop", "scallops",
+        "squid", "calamari", "octopus"
+      ],
+      "derivatives": [
+        "shrimp paste", "oyster sauce", "crab extract", "glucosamine", "chitosan",
+        "bouillabaisse", "cuttlefish"
+      ],
+      "exemptions_and_notes": [
+        "Under US FDA FALCPA, 'crustacean shellfish' is a major allergen (molluscs are regulated separately in EU/FSSAI as molluscs & crustaceans).",
+        "Glucosamine supplements are often derived from crustacean shells."
+      ],
+      "false_positive_phrases": [
+        "shellfish-free"
+      ]
+    },
+    "Sesame": {
+      "category": "Nuts & Seeds",
+      "direct_terms": [
+        "sesame", "sesame seed", "sesame seeds", "white sesame", "black sesame",
+        "sesame oil", "sesame paste", "toasted sesame"
+      ],
+      "derivatives": [
+        "tahini", "til", "gingelly", "gingelly oil", "benne", "benne seeds",
+        "simsim", "sesamum indicum", "halvah", "halva", "hummus", "gomashio",
+        "sesamol", "sesamolin", "dukkah", "za'atar"
+      ],
+      "exemptions_and_notes": [
+        "Sesame became the 9th US major allergen under the FASTER Act (effective Jan 1, 2023) and is recognized in EU/Codex/FSSAI contexts.",
+        "In India, 'Til' or 'Gingelly oil' refers to sesame."
+      ],
+      "false_positive_phrases": [
+        "sesame-free"
+      ]
+    }
+  }
+}

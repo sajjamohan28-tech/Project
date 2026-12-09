@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+{% block title %}Evidence Verification — LabelGuard AI{% endblock %}
+{% block content %}
+<div class="mb-4">
+    <h2 class="fw-bold text-dark-green mb-1"><i class="bi bi-journal-check me-2"></i>Evidence Verification Center</h2>
+    <p class="text-muted mb-0">Inspect grounded FSSAI, USDA FoodData Central, FDA FALCPA/FASTER, and Codex references backing your analysis findings.</p>
+</div>
+
+<div class="card-modern p-4 mb-4">
+    <h5 class="fw-bold text-dark-green mb-3">Detected Inconsistencies Across Your Scans</h5>
+    {% if inconsistencies %}
+        <div class="d-grid gap-3">
+            {% for inc in inconsistencies %}
+            <div class="border rounded-3 p-3">
+                <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-2">
+                    <a href="{{ url_for('analysis.view_results', product_id=inc.product_id) }}" class="fw-bold text-dark-green text-decoration-none">
+                        {{ inc.product.product_name or "Scanned Product" }} (#{{ inc.product_id }})
+                    </a>
+                    <span class="badge {% if inc.verification_status == 'Verified Fact' %}badge-verified{% elif inc.verification_status == 'Possible Inconsistency' %}badge-possible{% elif inc.verification_status == 'Uncertain Finding' %}badge-uncertain{% else %}badge-notfound{% endif %}">
+                        {{ inc.verification_status }}
+                    </span>
+                </div>
+                <p class="small mb-2">{{ inc.description }}</p>
+                {% for ev in inc.evidence_sources %}
+                <div class="small bg-light p-2 rounded border mb-1">
+                    <strong>{{ ev.source_name }}</strong>
+                    {% if ev.source_url %}
+                        (<a href="{{ ev.source_url }}" target="_blank" rel="noopener noreferrer">{{ ev.source_url }}</a>)
+                    {% endif %}
+                    <div class="text-muted">{{ ev.supporting_information }}</div>
+                </div>
+                {% endfor %}
+            </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <p class="text-muted small mb-0">No inconsistencies recorded yet. Scan a label to view evidence-grounded verification results.</p>
+    {% endif %}
+</div>
+
+<div class="card-modern p-4">
+    <h5 class="fw-bold text-dark-green mb-3">Trusted Regulatory &amp; Food Composition Knowledge Base</h5>
+    <div class="row g-3">
+        {% for rec in kb_records %}
+        <div class="col-md-6">
+            <div class="border rounded-3 p-3 h-100 bg-light">
+                <div class="d-flex justify-content-between align-items-start mb-1">
+                    <span class="badge bg-success-subtle text-dark-green">{{ rec.jurisdiction }}</span>
+                </div>
+                <h6 class="fw-bold text-dark-green mt-1">{{ rec.source_name }}</h6>
+                <p class="small text-muted mb-2">{{ rec.supporting_information }}</p>
+                <a href="{{ rec.source_url }}" target="_blank" rel="noopener noreferrer" class="small text-dark-green fw-semibold">
+                    Reference Source <i class="bi bi-box-arrow-up-right"></i>
+                </a>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

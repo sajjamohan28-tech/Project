@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}LabelGuard AI — Evidence-Grounded Allergen & Label Analysis{% endblock %}</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark-green shadow-sm sticky-top">
+        <div class="container">
+            <a class="navbar-brand navbar-brand-custom d-flex align-items-center gap-2" href="{{ url_for('dashboard.index') }}">
+                <i class="bi bi-shield-check fs-4 text-warning"></i>
+                <span>LabelGuard AI</span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="mainNavbar">
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                    {% if current_user.is_authenticated %}
+                    <li class="nav-item">
+                        <a class="nav-link {% if request.endpoint == 'dashboard.dashboard' %}active fw-semibold{% endif %}" href="{{ url_for('dashboard.dashboard') }}">Dashboard</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link {% if request.endpoint == 'upload.upload_label' %}active fw-semibold{% endif %}" href="{{ url_for('upload.upload_label') }}">Scan Label</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link {% if request.endpoint == 'dashboard.allergy_profile' %}active fw-semibold{% endif %}" href="{{ url_for('dashboard.allergy_profile') }}">Allergy Profile</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link {% if request.endpoint == 'dashboard.evidence' %}active fw-semibold{% endif %}" href="{{ url_for('dashboard.evidence') }}">Evidence</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link {% if request.endpoint == 'dashboard.history' %}active fw-semibold{% endif %}" href="{{ url_for('dashboard.history') }}">History</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link {% if request.endpoint == 'reports.reports_index' %}active fw-semibold{% endif %}" href="{{ url_for('reports.reports_index') }}">Reports</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link {% if request.endpoint == 'dashboard.home' %}active fw-semibold{% endif %}" href="{{ url_for('dashboard.home') }}">About</a>
+                    </li>
+                    {% else %}
+                    <li class="nav-item">
+                        <a class="nav-link {% if request.endpoint == 'dashboard.index' %}active fw-semibold{% endif %}" href="{{ url_for('dashboard.index') }}">Sign In / Register</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link {% if request.endpoint == 'dashboard.home' %}active fw-semibold{% endif %}" href="{{ url_for('dashboard.home') }}">About</a>
+                    </li>
+                    {% endif %}
+                </ul>
+                <div class="d-flex align-items-center gap-2">
+                    {% if current_user.is_authenticated %}
+                        <a href="{{ url_for('alerts.view_alerts') }}" class="btn btn-sm btn-outline-light">
+                            <i class="bi bi-bell-fill me-1"></i>Alerts
+                        </a>
+                        <a href="{{ url_for('auth.profile') }}" class="btn btn-sm btn-outline-light">
+                            <i class="bi bi-person-circle me-1"></i>{{ current_user.username }}
+                        </a>
+                        <a href="{{ url_for('auth.logout') }}" class="btn btn-sm btn-warning text-dark fw-semibold">Logout</a>
+                    {% else %}
+                        <a href="{{ url_for('auth.login') }}" class="btn btn-sm btn-outline-light">Login</a>
+                        <a href="{{ url_for('auth.register') }}" class="btn btn-sm btn-warning text-dark fw-semibold">Register</a>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container py-4">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                <div class="alert alert-{{ category }} alert-dismissible fade show rounded-3 shadow-sm" role="alert">
+                    {{ message }}
+                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                </div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer class="py-3 mt-5">
+        <div class="container d-flex flex-column flex-md-row justify-content-between align-items-center gap-2 small text-muted">
+            <div>
+                <strong class="text-dark-green">LabelGuard AI</strong> &mdash; Evidence-Grounded Food Label Inconsistency &amp; Personalized Allergen Alert Framework
+            </div>
+            <div>
+                Informational decision-support tool only. Always verify the physical package label before consumption.
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>

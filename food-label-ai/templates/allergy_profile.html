@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% block title %}Allergy Profile — LabelGuard AI{% endblock %}
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-9">
+        <div class="card-modern p-4 p-md-5">
+            <div class="mb-4">
+                <h3 class="fw-bold text-dark-green mb-1"><i class="bi bi-heart-pulse me-2"></i>Personalized Allergy Profile</h3>
+                <p class="text-muted mb-0">
+                    Select the allergens you want LabelGuard AI to monitor. Every scanned product will be checked against these allergens, including hidden derivatives and "may contain" statements.
+                </p>
+            </div>
+
+            <form method="POST" action="{{ url_for('dashboard.allergy_profile') }}">
+                <div class="row g-3 mb-4">
+                    {% for allergen in supported_allergens %}
+                    <div class="col-sm-6 col-md-4">
+                        <input
+                            type="checkbox"
+                            class="btn-check allergen-check-input"
+                            id="allergen_{{ loop.index }}"
+                            name="allergens"
+                            value="{{ allergen }}"
+                            {% if allergen in saved_allergies %}checked{% endif %}
+                        >
+                        <label class="allergen-check-card w-100" for="allergen_{{ loop.index }}">
+                            <i class="bi bi-shield-check fs-4 text-dark-green"></i>
+                            <div>
+                                <div class="fw-semibold text-dark-green">{{ allergen }}</div>
+                                <div class="small text-muted">Monitor direct &amp; derivatives</div>
+                            </div>
+                        </label>
+                    </div>
+                    {% endfor %}
+                </div>
+
+                <div class="d-flex flex-wrap justify-content-between align-items-center gap-3">
+                    <span class="small text-muted">
+                        <i class="bi bi-info-circle me-1"></i>Changes take effect immediately on all new analyses and re-analyses.
+                    </span>
+                    <div class="d-flex gap-2">
+                        <a href="{{ url_for('upload.upload_label') }}" class="btn btn-outline-green">Go to Label Scanner</a>
+                        <button type="submit" class="btn btn-green px-4">
+                            <i class="bi bi-save me-1"></i>Save Allergy Profile
+                        </button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

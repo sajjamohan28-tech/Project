@@ -1,0 +1,214 @@
+{% extends "base.html" %}
+{% block title %}Analysis Results — LabelGuard AI{% endblock %}
+{% block content %}
+<div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3 mb-4">
+    <div>
+        <span class="badge bg-success-subtle text-dark-green border border-success-subtle mb-2">
+            Analysis #{{ product.id }} &bull; {{ product.analysis_date.strftime("%Y-%m-%d %H:%M UTC") }}
+        </span>
+        <h2 class="fw-bold text-dark-green mb-0">{{ product.product_name or "Scanned Food Product" }}</h2>
+    </div>
+    <div class="d-flex flex-wrap gap-2">
+        <a href="{{ url_for('upload.upload_label') }}" class="btn btn-outline-green">
+            <i class="bi bi-plus-circle me-1"></i>Scan Another
+        </a>
+        <a href="{{ url_for('reports.download_report', product_id=product.id) }}" class="btn btn-green">
+            <i class="bi bi-file-earmark-pdf me-1"></i>Download PDF Report
+        </a>
+    </div>
+</div>
+
+<!-- Overall Summary & OCR Confidence -->
+<div class="card-modern p-4 mb-4">
+    <div class="row align-items-center g-3">
+        <div class="col-md-9">
+            <h5 class="fw-bold text-dark-green mb-2"><i class="bi bi-clipboard2-pulse me-2"></i>Overall Analysis Summary</h5>
+            <p class="mb-0">{{ product.overall_summary }}</p>
+        </div>
+        <div class="col-md-3 text-md-end">
+            <div class="small text-muted">OCR Confidence</div>
+            <div class="fs-3 fw-bold {% if product.ocr_confidence >= 0.75 %}text-success{% elif product.ocr_confidence >= 0.55 %}text-warning{% else %}text-danger{% endif %}">
+                {{ (product.ocr_confidence * 100)|round|int }}%
+            </div>
+            <div class="small text-muted">{{ product.ocr_engine_used }}</div>
+            {% if product.manually_corrected %}
+                <span class="badge bg-info text-dark mt-1">Manually Verified Text</span>
+            {% endif %}
+        </div>
+    </div>
+</div>
+
+<!-- Personalized Allergen Alerts -->
+<div class="card-modern p-4 mb-4">
+    <h5 class="fw-bold text-dark-green mb-3"><i class="bi bi-bell-fill me-2"></i>Personalized Allergen Alerts</h5>
+    <div class="d-grid gap-3">
+        {% for al in product.personalized_alerts %}
+        <div class="p-3 rounded-3 alert-banner-{{ al.alert_level }}">
+            <div class="d-flex justify-content-between align-items-center mb-1">
+                <strong class="fs-6">{{ al.alert_message }}</strong>
+                <span class="badge bg-dark text-white">{{ al.alert_level }}</span>
+            </div>
+            <div class="small">{{ al.explanation }}</div>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+
+<div class="row g-4 mb-4">
+    <!-- Uploaded Food Label + OCR Text Editor -->
+    <div class="col-lg-5">
+        <div class="card-modern p-4 h-100">
+            <h5 class="fw-bold text-dark-green mb-3"><i class="bi bi-image me-2"></i>Uploaded Label &amp; OCR Text</h5>
+            <img src="{{ url_for('static', filename=product.image_path) }}" alt="Uploaded Food Label" class="label-preview-img mb-3">
+
+            {% if product.ocr_confidence < 0.70 and not product.manually_corrected %}
+            <div class="alert alert-warning small py-2">
+                <i class="bi bi-exclamation-triangle me-1"></i>
+                OCR confidence is below 70%. You can correct any misread words below and re-run verification.
+            </div>
+            {% endif %}
+
+            <form method="POST" action="{{ url_for('analysis.reanalyze_manual_text', product_id=product.id) }}">
+                <label for="corrected_text" class="form-label small fw-semibold">Extracted Text (Editable for Manual Correction)</label>
+                <textarea class="form-control font-monospace small mb-2" id="corrected_text" name="corrected_text" rows="7">{{ product.extracted_text }}</textarea>
+                <button type="submit" class="btn btn-sm btn-outline-green w-100">
+                    <i class="bi bi-arrow-repeat me-1"></i>Update Text &amp; Re-Analyze
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Allergen Breakdown & Extracted Ingredients -->
+    <div class="col-lg-7">
+        <div class="card-modern p-4 mb-4">
+            <h5 class="fw-bold text-dark-green mb-3"><i class="bi bi-diagram-2 me-2"></i>Allergen Detection Comparison</h5>
+            <div class="row g-3">
+                <div class="col-md-4">
+                    <div class="p-3 rounded-3 bg-light border h-100">
+                        <div class="small fw-bold text-dark-green mb-2">In Ingredients / NLP</div>
+                        {% if ingredient_allergens %}
+                            {% for a in ingredient_allergens %}
+                            <div class="mb-2">
+                                <span class="badge bg-danger-subtle text-danger border border-danger-subtle">{{ a.allergen_name }}</span>
+                                <div class="small text-muted">{{ a.matched_term }} ({{ (a.confidence * 100)|round|int }}%)</div>
+                            </div>
+                            {% endfor %}
+                        {% else %}
+                            <span class="small text-muted">None detected</span>
+                        {% endif %}
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="p-3 rounded-3 bg-light border h-100">
+                        <div class="small fw-bold text-dark-green mb-2">Declared ("Contains")</div>
+                        {% if declared_allergens %}
+                            {% for a in declared_allergens %}
+                            <div class="mb-2">
+                                <span class="badge bg-success-subtle text-dark-green border border-success-subtle">{{ a.allergen_name }}</span>
+                                <div class="small text-muted">{{ a.matched_term }}</div>
+                            </div>
+                            {% endfor %}
+                        {% else %}
+                            <span class="small text-muted">No separate declaration found</span>
+                        {% endif %}
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="p-3 rounded-3 bg-light border h-100">
+                        <div class="small fw-bold text-dark-green mb-2">Precautionary ("May Contain")</div>
+                        {% if precautionary_allergens %}
+                            {% for a in precautionary_allergens %}
+                            <div class="mb-2">
+                                <span class="badge bg-warning-subtle text-dark border border-warning-subtle">{{ a.allergen_name }}</span>
+                                <div class="small text-muted">{{ a.matched_term }}</div>
+                            </div>
+                            {% endfor %}
+                        {% else %}
+                            <span class="small text-muted">None detected</span>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card-modern p-4">
+            <h5 class="fw-bold text-dark-green mb-3"><i class="bi bi-list-ul me-2"></i>Extracted Ingredients ({{ product.ingredients|length }})</h5>
+            {% if product.ingredients %}
+                <div class="table-responsive" style="max-height: 290px;">
+                    <table class="table table-sm table-hover align-middle mb-0">
+                        <thead class="table-light sticky-top">
+                            <tr>
+                                <th>#</th>
+                                <th>Ingredient</th>
+                                <th>Food Category</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for ing in product.ingredients %}
+                            <tr>
+                                <td class="text-muted small">{{ loop.index }}</td>
+                                <td class="fw-medium">{{ ing.ingredient_name }}</td>
+                                <td><span class="badge bg-success-subtle text-dark-green">{{ ing.category }}</span></td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            {% else %}
+                <p class="text-muted small mb-0">No comma-separated ingredients could be parsed. Edit the OCR text on the left and click Re-Analyze.</p>
+            {% endif %}
+        </div>
+    </div>
+</div>
+
+<!-- Potential Inconsistencies & Evidence References -->
+<div class="card-modern p-4 mb-4">
+    <h5 class="fw-bold text-dark-green mb-3"><i class="bi bi-journal-medical me-2"></i>Potential Inconsistencies &amp; Grounded Evidence</h5>
+    {% if product.inconsistencies %}
+        <div class="d-grid gap-3">
+            {% for inc in product.inconsistencies %}
+            <div class="border rounded-3 p-3 bg-light">
+                <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-2">
+                    <div class="d-flex align-items-center gap-2">
+                        <span class="badge {% if inc.severity == 'High' %}bg-danger{% elif inc.severity == 'Medium' %}bg-warning text-dark{% else %}bg-secondary{% endif %}">
+                            Severity: {{ inc.severity }}
+                        </span>
+                        {% if inc.allergen_name %}
+                            <span class="badge bg-dark">{{ inc.allergen_name }}</span>
+                        {% endif %}
+                    </div>
+                    <span class="badge px-3 py-2 {% if inc.verification_status == 'Verified Fact' %}badge-verified{% elif inc.verification_status == 'Possible Inconsistency' %}badge-possible{% elif inc.verification_status == 'Uncertain Finding' %}badge-uncertain{% else %}badge-notfound{% endif %}">
+                        {{ inc.verification_status }}
+                    </span>
+                </div>
+                <p class="mb-2 fw-medium">{{ inc.description }}</p>
+
+                <div class="mt-2 ps-3 border-start border-3 border-success">
+                    <div class="small fw-bold text-dark-green mb-1">Supporting Evidence Sources:</div>
+                    {% for ev in inc.evidence_sources %}
+                    <div class="small mb-2">
+                        <strong>{{ ev.source_name }}</strong>
+                        {% if ev.source_url %}
+                            &mdash; <a href="{{ ev.source_url }}" target="_blank" rel="noopener noreferrer" class="text-dark-green">{{ ev.source_url }} <i class="bi bi-box-arrow-up-right"></i></a>
+                        {% endif %}
+                        <div class="text-muted">{{ ev.supporting_information }}</div>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <div class="alert alert-success mb-0">
+            <i class="bi bi-check-circle me-2"></i>No label inconsistencies detected between the extracted ingredients and allergen declarations.
+        </div>
+    {% endif %}
+</div>
+
+{% if product.nutrition_text %}
+<div class="card-modern p-4">
+    <h5 class="fw-bold text-dark-green mb-2"><i class="bi bi-bar-chart-line me-2"></i>Extracted Nutritional Information</h5>
+    <pre class="bg-light p-3 rounded-3 small mb-0">{{ product.nutrition_text }}</pre>
+</div>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,89 @@
+
+{% extends "base.html" %}
+{% block title %}Register — LabelGuard AI{% endblock %}
+{% block content %}
+<div class="row justify-content-center py-4">
+    <div class="col-lg-10 col-xl-9">
+        <div class="auth-shell row g-0">
+            <div class="col-md-5 auth-aside p-4 p-md-5 d-flex flex-column justify-content-between">
+                <div>
+                    <span class="badge auth-aside-badge rounded-pill px-3 py-2 mb-3">
+                        <i class="bi bi-person-plus me-1"></i>Get Started
+                    </span>
+                    <h3 class="fw-bold mb-3">Create Your Profile</h3>
+                    <p class="small opacity-75 mb-4">
+                        Set up your account in seconds to track your allergies and inspect food labels with grounded regulatory evidence.
+                    </p>
+                </div>
+                <div class="d-grid gap-3 small opacity-90">
+                    <div class="d-flex gap-2">
+                        <span class="badge bg-warning text-dark rounded-circle d-flex align-items-center justify-content-center" style="width:22px;height:22px;">1</span>
+                        <span>Create your secure account</span>
+                    </div>
+                    <div class="d-flex gap-2">
+                        <span class="badge bg-warning text-dark rounded-circle d-flex align-items-center justify-content-center" style="width:22px;height:22px;">2</span>
+                        <span>Select your allergens to monitor</span>
+                    </div>
+                    <div class="d-flex gap-2">
+                        <span class="badge bg-warning text-dark rounded-circle d-flex align-items-center justify-content-center" style="width:22px;height:22px;">3</span>
+                        <span>Upload food labels &amp; get alerts</span>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-7 p-4 p-md-5 bg-white">
+                <div class="mb-4">
+                    <h4 class="fw-bold text-dark-green mb-1">User Registration</h4>
+                    <p class="text-muted small mb-0">Fill in your details below to register.</p>
+                </div>
+                <form method="POST" action="{{ url_for('auth.register') }}">
+                    <div class="row g-3">
+                        <div class="col-sm-6">
+                            <label for="full_name" class="form-label fw-medium small">Full Name</label>
+                            <div class="input-group auth-input-group">
+                                <span class="input-group-text"><i class="bi bi-person-badge"></i></span>
+                                <input type="text" class="form-control" id="full_name" name="full_name" placeholder="e.g., Aarav Sharma">
+                            </div>
+                        </div>
+                        <div class="col-sm-6">
+                            <label for="username" class="form-label fw-medium small">Username *</label>
+                            <div class="input-group auth-input-group">
+                                <span class="input-group-text"><i class="bi bi-at"></i></span>
+                                <input type="text" class="form-control" id="username" name="username" required minlength="3" placeholder="Min 3 chars">
+                            </div>
+                        </div>
+                        <div class="col-12">
+                            <label for="email" class="form-label fw-medium small">Email Address *</label>
+                            <div class="input-group auth-input-group">
+                                <span class="input-group-text"><i class="bi bi-envelope"></i></span>
+                                <input type="email" class="form-control" id="email" name="email" required placeholder="name@example.com">
+                            </div>
+                        </div>
+                        <div class="col-sm-6">
+                            <label for="password" class="form-label fw-medium small">Password *</label>
+                            <div class="input-group auth-input-group">
+                                <span class="input-group-text"><i class="bi bi-lock"></i></span>
+                                <input type="password" class="form-control" id="password" name="password" required minlength="6" placeholder="Min 6 chars">
+                            </div>
+                        </div>
+                        <div class="col-sm-6">
+                            <label for="confirm_password" class="form-label fw-medium small">Confirm Password *</label>
+                            <div class="input-group auth-input-group">
+                                <span class="input-group-text"><i class="bi bi-shield-lock"></i></span>
+                                <input type="password" class="form-control" id="confirm_password" name="confirm_password" required minlength="6" placeholder="Repeat password">
+                            </div>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-green w-100 py-2 fs-6 mt-4">
+                        <i class="bi bi-person-check me-2"></i>Create Account
+                    </button>
+                </form>
+                <hr class="my-4">
+                <div class="d-flex justify-content-between align-items-center small">
+                    <span class="text-muted">Already registered?</span>
+                    <a href="{{ url_for('auth.login') }}" class="btn btn-sm btn-outline-green">Sign In Instead</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

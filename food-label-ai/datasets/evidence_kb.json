@@ -1,0 +1,85 @@
+{
+  "evidence_records": [
+    {
+      "id": "fssai_allergen_declaration",
+      "allergens": ["Milk", "Peanuts", "Tree nuts", "Soy", "Wheat", "Gluten", "Eggs", "Fish", "Shellfish"],
+      "issue_types": ["missing_declaration", "hidden_derivative", "conflicting_statement"],
+      "jurisdiction": "India (FSSAI)",
+      "source_name": "FSSAI - Food Safety and Standards (Labelling and Display) Regulations, 2020",
+      "source_url": "https://www.fssai.gov.in/cms/food-safety-and-standards-regulations.php",
+      "supporting_information": "Under FSSAI Labelling and Display Regulations, 2020 (Regulation 5(14)), foods or ingredients known to cause hypersensitivity—including cereals containing gluten, crustacea and their products, milk and milk products, eggs and egg products, fish and fish products, peanuts, tree nuts and their products, and soybeans and their products—must be declared explicitly in the ingredient list or in a separate 'Contains' allergen statement."
+    },
+    {
+      "id": "fssai_precautionary_pal",
+      "allergens": ["Milk", "Peanuts", "Tree nuts", "Soy", "Wheat", "Gluten", "Eggs", "Fish", "Shellfish", "Sesame"],
+      "issue_types": ["precautionary_without_ingredient", "unclear_statement", "conflicting_statement"],
+      "jurisdiction": "India (FSSAI) & Codex",
+      "source_name": "FSSAI Regulatory Framework & Codex General Standard for the Labelling of Prepackaged Foods (CXS 1-1985)",
+      "source_url": "https://www.fao.org/fao-who-codexalimentarius/codex-texts/list-standards/en/",
+      "supporting_information": "Precautionary allergen statements ('May contain...' or 'Processed in a facility...') are voluntary risk-communication notices used when unintended cross-contact cannot be ruled out; they do not replace mandatory declaration when an allergenic ingredient is intentionally formulated."
+    },
+    {
+      "id": "fda_falcpa_faster",
+      "allergens": ["Milk", "Peanuts", "Tree nuts", "Soy", "Wheat", "Eggs", "Fish", "Shellfish", "Sesame"],
+      "issue_types": ["missing_declaration", "hidden_derivative", "exemption_context"],
+      "jurisdiction": "United States (FDA)",
+      "source_name": "US FDA - Food Allergen Labeling and Consumer Protection Act (FALCPA) & FASTER Act (Sesame)",
+      "source_url": "https://www.fda.gov/food/food-labeling-nutrition/food-allergies",
+      "supporting_information": "US FDA recognizes 9 major food allergens: milk, eggs, fish, crustacean shellfish, tree nuts, peanuts, wheat, soybeans, and sesame (added by the FASTER Act). Highly refined oils derived from major food allergens (such as highly refined soybean oil or peanut oil) are exempt from FALCPA major allergen declaration because refining removes allergenic proteins."
+    },
+    {
+      "id": "usda_dairy_derivatives",
+      "allergens": ["Milk"],
+      "issue_types": ["missing_declaration", "hidden_derivative"],
+      "jurisdiction": "USDA FoodData Central",
+      "source_name": "USDA FoodData Central - Dairy & Milk Derivative Composition",
+      "source_url": "https://fdc.nal.usda.gov/",
+      "supporting_information": "USDA FoodData Central classifies whey, casein, sodium caseinate, butterfat, ghee, skim milk powder, and lactose as dairy/milk-derived food components containing or derived from bovine milk proteins/sugars."
+    },
+    {
+      "id": "usda_wheat_gluten_derivatives",
+      "allergens": ["Wheat", "Gluten"],
+      "issue_types": ["missing_declaration", "hidden_derivative"],
+      "jurisdiction": "USDA FoodData Central & FSSAI",
+      "source_name": "USDA FoodData Central - Cereal Grains (Wheat, Barley, Rye, Semolina)",
+      "source_url": "https://fdc.nal.usda.gov/",
+      "supporting_information": "Refined wheat flour (maida), whole wheat flour (atta), semolina (suji/rava), spelt, durum, and barley malt extract are cereal grain derivatives containing wheat and/or gluten proteins."
+    },
+    {
+      "id": "usda_soy_lecithin_context",
+      "allergens": ["Soy"],
+      "issue_types": ["missing_declaration", "hidden_derivative", "ambiguous_additive"],
+      "jurisdiction": "USDA FoodData Central & FDA",
+      "source_name": "USDA FoodData Central & FDA Allergen Guidance - Soy Lecithin & Refined Soy Oil",
+      "source_url": "https://fdc.nal.usda.gov/",
+      "supporting_information": "Soy lecithin (INS 322 / E322) is derived from soybeans and generally triggers soy allergen labeling unless exempted; generic 'Emulsifier (322)' without botanical source creates labeling ambiguity because lecithin may be soy- or sunflower-derived."
+    },
+    {
+      "id": "usda_sesame_synonyms",
+      "allergens": ["Sesame"],
+      "issue_types": ["missing_declaration", "hidden_derivative"],
+      "jurisdiction": "USDA FoodData Central & FDA FASTER Act",
+      "source_name": "USDA FoodData Central - Sesame Seed & Tahini/Gingelly Composition",
+      "source_url": "https://fdc.nal.usda.gov/",
+      "supporting_information": "Tahini, til, and gingelly oil are prepared from Sesamum indicum (sesame seeds). Under US FDA FASTER Act (2023) and international allergen guidance, sesame derivatives such as tahini must be clearly identified as sesame."
+    },
+    {
+      "id": "usda_egg_lysozyme_albumin",
+      "allergens": ["Eggs"],
+      "issue_types": ["missing_declaration", "hidden_derivative"],
+      "jurisdiction": "USDA FoodData Central & FSSAI",
+      "source_name": "USDA FoodData Central - Egg Proteins (Albumin, Ovalbumin, Lysozyme)",
+      "source_url": "https://fdc.nal.usda.gov/",
+      "supporting_information": "Albumin/ovalbumin and food additive lysozyme (INS 1105 / E1105) are commonly derived from chicken egg whites and carry egg allergen proteins."
+    },
+    {
+      "id": "ocr_uncertainty_guidance",
+      "allergens": [],
+      "issue_types": ["ocr_uncertainty"],
+      "jurisdiction": "System Verification Standard",
+      "source_name": "Optical Character Recognition Quality & Human-in-the-Loop Verification Guidance",
+      "source_url": "https://www.fssai.gov.in/",
+      "supporting_information": "Low-resolution, skewed, or glare-affected packaging photographs can introduce character substitution errors in OCR output. Findings derived from low-confidence OCR spans must be manually reviewed against the physical package label before making dietary decisions."
+    }
+  ]
+}
